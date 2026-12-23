@@ -1,5 +1,6 @@
 "use client";
 import { useState, type ReactNode } from 'react';
+import AiAssist from './AiAssist';
 import { analyzeTranscript, routeOutboundReply, extractInvoice, qualifyLead, reminderDraft, supportReply } from '@/lib/public-demo';
 export type DemoKind='collections'|'sales'|'leads'|'documents'|'support'|'outbound';
 const config:Record<DemoKind,{title:string;intro:string;steps:string[]}>= {
@@ -77,6 +78,7 @@ function Outbound(){
         setBody(`Hi ${row.name} team,\n\nIn this fictional example, your team is growing. How are you handling ${row.need} as the workload changes?\n\nPixel AI Solutions builds connected workflows around existing tools. Would a short conversation about that process be useful?`);
         setApproved(false);setReply('');setRoute('');setError('');
       }}>Prepare sample draft</button>
+      <AiAssist key={row.name} task="outreach" input={{name:row.name,signal:row.signal,need:row.need}} button="Write draft with AI" disabled={suppressed} ask={{label:'Anything to mention? (optional)',placeholder:'Keep it under 80 words'}} onResult={v=>{setSubject(v.subject);setBody(v.body);setApproved(false);setError('')}}/>
       <p className="pxd-muted">Opt-outs stay attached to each sample contact when you switch prospects. Reset the sample to start again.</p>
       <button type="button" className="pxd-secondary" onClick={()=>{setSuppressedContacts([]);clearDraft()}}>Reset sample outreach</button>
     </Box>
@@ -99,9 +101,10 @@ function Outbound(){
         if(result.suppressed)suppressContact();
         setError('');
       }}>Classify sample reply</button>
+      <AiAssist task="replyread" input={{reply}} button="Read the reply with AI" disabled={!reply.trim()} onResult={v=>{if(v.route==='unsubscribe')suppressContact()}}/>
       <Note>{route?({unsubscribe:'Opt-out: suppress the contact and stop follow-up.',interested:'Interest: pause automatic follow-up and route to the team.',objection:'Objection: route to a person for review.',review:'Unclear: human review is needed.'} as Record<string,string>)[route]:''}</Note>
       <Note error>{error}</Note>
     </Box>
   </div>
 }
-export default function PublicDemo({kind}:{kind:DemoKind}){const c=config[kind];const panels:Record<DemoKind,ReactNode>={collections:<Collections/>,sales:<Sales/>,leads:<Leads/>,documents:<Documents/>,support:<Support/>,outbound:<Outbound/>};return <div className="pxd"><header className="pxd-brand"><a href="https://pixelaisolutions.com"><img src="/pixel-p.svg" width="25" height="40" alt=""/><span>Pixel AI Solutions</span></a><a className="pxd-back" href="https://pixelaisolutions.com/services#service-demos">All services</a></header><div className="pxd-hero"><span className="pxd-badge">Interactive sample</span><h1>{c.title}</h1><p>{c.intro}</p></div><ol className="pxd-steps">{c.steps.map(s=><li key={s}>{s}</li>)}</ol><p className="pxd-sample-note">Explore fictional records. Actions stay in this browser and reset when you reload. No messages, payments or external updates are made.</p>{panels[kind]}<footer className="pxd-footer"><p>Build this around your tools and team.</p><a href="https://pixelaisolutions.com/contact#booking">Discuss your workflow</a><a href="mailto:support@pixelaisolutions.com">support@pixelaisolutions.com</a></footer></div>}
+export default function PublicDemo({kind}:{kind:DemoKind}){const c=config[kind];const panels:Record<DemoKind,ReactNode>={collections:<Collections/>,sales:<Sales/>,leads:<Leads/>,documents:<Documents/>,support:<Support/>,outbound:<Outbound/>};return <div className="pxd"><header className="pxd-brand"><a href="https://pixelaisolutions.com"><img src="/pixel-p.svg" width="25" height="40" alt=""/><span>Pixel AI Solutions</span></a><a className="pxd-back" href="https://pixelaisolutions.com/services#service-demos">All services</a></header><div className="pxd-hero"><span className="pxd-badge">Live AI demo · sample data</span><h1>{c.title}</h1><p>{c.intro}</p></div><ol className="pxd-steps">{c.steps.map(s=><li key={s}>{s}</li>)}</ol><p className="pxd-sample-note">Explore fictional records. Fixed rules make every decision; AI (Claude on AWS Bedrock, with OpenRouter and Google Gemini as fallbacks) reads and drafts for you to check. Actions reset when you reload. No messages, payments or external updates are made.</p>{panels[kind]}<footer className="pxd-footer"><p>Build this around your tools and team.</p><a href="https://pixelaisolutions.com/contact#booking">Discuss your workflow</a><a href="mailto:support@pixelaisolutions.com">support@pixelaisolutions.com</a></footer></div>}

@@ -151,3 +151,15 @@ insert a row via Prisma Studio (`npx prisma studio`) or extend `prisma/seed.ts`.
 The public entry and `/demo` run editable, browser-isolated sample workflows. No live email, payment, CRM update or paid AI request is made. Records reset on reload. Existing provider integrations remain available behind explicit private access. Set `ENABLE_LIVE_DEMO=true`, `DATABASE_URL` and a private `PIXEL_LIVE_ACCESS_TOKEN` of at least 32 characters; authenticate internal requests using the `pixel-live-access` cookie or a Bearer header. Keep provider keys server-side. Public POSTs and APIs are blocked. Do not enable integration mode for anonymous visitors.
 
 Run `npm ci`, `npm test`, `npm run lint`, and `npm run build`. Production uses the linked Vercel project.
+
+## Public demo AI
+
+The public sample calls `/api/demo-ai`: Claude on AWS Bedrock first, then OpenRouter, then Google Gemini. With none configured the sample runs on its fixed rules.
+
+Set in Vercel environment variables (never commit them):
+
+- `AWS_BEARER_TOKEN_BEDROCK`, or `BEDROCK_AWS_ACCESS_KEY_ID` and `BEDROCK_AWS_SECRET_ACCESS_KEY`
+- optional: `BEDROCK_REGION` (default `us-east-1`), `BEDROCK_MODEL_ID` (default `global.anthropic.claude-opus-5-6`), `BEDROCK_EFFORT` (default `low`)
+- `OPENROUTER_API_KEY`, `GEMINI_API_KEY`
+
+Claude Opus 5.6 needs model access and Bedrock data retention (30 days) enabled; for zero retention use `global.anthropic.claude-opus-5-5`. `AI_MOCK=1` gives canned answers for testing.

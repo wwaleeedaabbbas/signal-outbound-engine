@@ -15,6 +15,7 @@
     "seed": "tsx prisma/seed.ts"
   },
   "dependencies": {
+    "@anthropic-ai/bedrock-sdk": "^1.4.2",
     "@anthropic-ai/sdk": "^0.115.0",
     "@libsql/client": "^0.17.4",
     "@prisma/adapter-libsql": "7.10.1",

@@ -6,6 +6,10 @@ function privateAccess(request:NextRequest){
 }
 export function proxy(request:NextRequest){
   const path=request.nextUrl.pathname;
+  // pixelaisolutions.com strips the asset prefix before it gets here; on the demo's own address it is stripped now.
+  if(path.startsWith('/outbound-engine/_next/')){const url=request.nextUrl.clone();url.pathname=path.slice('/outbound-engine'.length);return NextResponse.rewrite(url)}
+  // The public sample's own AI route: fixed tasks only, no private data or integrations.
+  if(path==='/api/demo-ai')return NextResponse.next();
   const internal=privateAccess(request)&&path!=='/demo';
   const headers=new Headers(request.headers);headers.set('x-pixel-sample',internal?'0':'1');
   if(internal)return NextResponse.next({request:{headers}});
