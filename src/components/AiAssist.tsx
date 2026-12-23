@@ -6,7 +6,7 @@ export type AiReply = { ok: boolean; reason?: string; provider?: string; model?:
 
 export const modelName = (r: { provider?: string; model?: string }) =>
   r.model === 'mock' ? 'Test mode'
-    : r.provider === 'Claude' ? `${/opus-5-6/.test(r.model ?? '') ? 'Claude Opus 5.6' : 'Claude'} · AWS Bedrock`
+    : r.provider === 'Claude' ? `${/sonnet-4-6/.test(r.model ?? '') ? 'Claude Sonnet 4.6' : /opus-5-6/.test(r.model ?? '') ? 'Claude Opus 5.6' : 'Claude'} · AWS Bedrock`
       : r.provider === 'OpenRouter' ? `OpenRouter · ${r.model}` : 'Google Gemini';
 
 export async function askAi(task: string, input: Record<string, unknown>): Promise<AiReply> {

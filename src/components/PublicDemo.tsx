@@ -1,15 +1,16 @@
 "use client";
 import { useState, type ReactNode } from 'react';
 import AiAssist from './AiAssist';
+import DemoStage from './DemoStage';
 import { analyzeTranscript, routeOutboundReply, extractInvoice, qualifyLead, reminderDraft, supportReply } from '@/lib/public-demo';
 export type DemoKind='collections'|'sales'|'leads'|'documents'|'support'|'outbound';
-const config:Record<DemoKind,{title:string;intro:string;steps:string[]}>= {
-  collections:{title:'Accounts receivable, with a clear next step.',intro:'Explore invoice follow-ups, disputes and payment promises without sending a real reminder.',steps:['Review an invoice','Prepare a reminder','Track the next action']},
-  sales:{title:'Turn the call into a reviewed next step.',intro:'Try an editable transcript. See what is supported by the conversation before updating a sample deal.',steps:['Read the transcript','Check the evidence','Approve a sample update']},
-  leads:{title:'Give every inquiry a useful next step.',intro:'Change the inquiry, inspect its fit score and see how it would reach the right team.',steps:['Capture the inquiry','Explain the fit','Prepare the follow-up']},
-  documents:{title:'From invoice text to reviewed records.',intro:'Extract fields from your example text, fix missing information and approve a sample record.',steps:['Add invoice text','Check extracted fields','Review and approve']},
-  support:{title:'Support that answers the actual question.',intro:'Try a grounded policy answer, a verified fictional order lookup, or a human handoff.',steps:['Ask a question','Check the source','Hand over when needed']},
-  outbound:{title:'Research first. Review before outreach.',intro:'Explore a fictional prospect, prepare a relevant draft and see how replies change the next step.',steps:['Review a signal','Edit the draft','Check approval and opt-out']}
+const config:Record<DemoKind,{title:string;intro:string}>= {
+  collections:{title:'Accounts receivable, with a clear next step.',intro:'Explore invoice follow-ups, disputes and payment promises without sending a real reminder.'},
+  sales:{title:'Turn the call into a reviewed next step.',intro:'Try an editable transcript. See what is supported by the conversation before updating a sample deal.'},
+  leads:{title:'Give every inquiry a useful next step.',intro:'Change the inquiry, inspect its fit score and see how it would reach the right team.'},
+  documents:{title:'From invoice text to reviewed records.',intro:'Extract fields from your example text, fix missing information and approve a sample record.'},
+  support:{title:'Support that answers the actual question.',intro:'Try a grounded policy answer, a verified fictional order lookup, or a human handoff.'},
+  outbound:{title:'Research first. Review before outreach.',intro:'Explore a fictional prospect, prepare a relevant draft and see how replies change the next step.'}
 };
 function Box({title,children}:{title:string;children:ReactNode}){return <section className="pxd-panel"><h2>{title}</h2>{children}</section>}
 function Note({children,error=false}:{children:ReactNode;error?:boolean}){return children?<p className={error?'pxd-notice pxd-error':'pxd-notice'} role={error?'alert':'status'}>{children}</p>:null}
@@ -107,4 +108,4 @@ function Outbound(){
     </Box>
   </div>
 }
-export default function PublicDemo({kind}:{kind:DemoKind}){const c=config[kind];const panels:Record<DemoKind,ReactNode>={collections:<Collections/>,sales:<Sales/>,leads:<Leads/>,documents:<Documents/>,support:<Support/>,outbound:<Outbound/>};return <div className="pxd"><header className="pxd-brand"><a href="https://pixelaisolutions.com"><img src="/pixel-p.svg" width="25" height="40" alt=""/><span>Pixel AI Solutions</span></a><a className="pxd-back" href="https://pixelaisolutions.com/services#service-demos">All services</a></header><div className="pxd-hero"><span className="pxd-badge">Live AI demo · sample data</span><h1>{c.title}</h1><p>{c.intro}</p></div><ol className="pxd-steps">{c.steps.map(s=><li key={s}>{s}</li>)}</ol><p className="pxd-sample-note">Explore fictional records. Fixed rules make every decision; AI (Claude on AWS Bedrock, with OpenRouter and Google Gemini as fallbacks) reads and drafts for you to check. Actions reset when you reload. No messages, payments or external updates are made.</p>{panels[kind]}<footer className="pxd-footer"><p>Build this around your tools and team.</p><a href="https://pixelaisolutions.com/contact#booking">Discuss your workflow</a><a href="mailto:support@pixelaisolutions.com">support@pixelaisolutions.com</a></footer></div>}
+export default function PublicDemo({kind}:{kind:DemoKind}){const c=config[kind];const panels:Record<DemoKind,ReactNode>={collections:<Collections/>,sales:<Sales/>,leads:<Leads/>,documents:<Documents/>,support:<Support/>,outbound:<Outbound/>};return <DemoStage kind={kind} title={c.title} intro={c.intro}>{panels[kind]}</DemoStage>}
