@@ -3,7 +3,9 @@ import { headers } from 'next/headers';
 import Link from 'next/link';
 import './globals.css';
 import './public-demo.css';
-export const metadata:Metadata={title:"Outbound Research & Outreach | Pixel AI Solutions",description:"Outbound Research & Outreach interactive workflow demo by Pixel AI Solutions.",icons:{icon:'/pixel-p.svg'}};
+export const metadata:Metadata={title:"Outbound Research & Outreach | Pixel AI Solutions",description:"Try it live with sample data. Explore prospect research, relevant signals and personalized drafts, with a review queue before outreach moves forward.",
+  // The vercel.app address serves the same page, so search engines are pointed at this one.
+  alternates:{canonical:'https://pixelaisolutions.com/outbound-engine/'},icons:{icon:'/pixel-p.svg'}};
 const NAV=[
   { href: "/", label: "Dashboard" },
   { href: "/pipeline", label: "Pipeline" },
